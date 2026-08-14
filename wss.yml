@@ -1,0 +1,103 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: Rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+hosts:
+  time.facebook.com: 17.253.84.125
+  time.android.com: 17.253.84.125
+
+dns:
+  enable: true
+  use-hosts: true
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+    - tcp://223.5.5.5
+    - tcp://223.6.6.6
+    - tls://dns.google:853
+    - tls://8.8.8.8:853
+    - tls://8.8.4.4:853
+    - tls://dns.alidns.com
+    - tls://223.5.5.5
+    - tls://223.6.6.6
+    - tls://dot.pub
+    - tls://1.12.12.12
+    - tls://120.53.53.53
+    - https://dns.google/dns-query
+    - https://8.8.8.8/dns-query
+    - https://8.8.4.4/dns-query
+    - https://dns.alidns.com/dns-query
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+    - https://doh.pub/dns-query
+    - https://1.12.12.12/dns-query
+    - https://120.53.53.53/dns-query
+  default-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+    - tcp://119.29.29.29
+    - tcp://223.5.5.5
+    - tcp://223.6.6.6
+
+proxies:
+  - {name: SG 新加坡-有问题请直接问，server: k81.sbs666.top, port: 42213, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: CN 台湾 | IEPL, server: k82.sbs666.top, port: 45379, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: SG 新加坡A1 | IEPL, server: k81.sbs666.top, port: 42213, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: JP 日本A1 | IEPL, server: k81.sbs666.top, port: 40102, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: US 美国A1 | IEPL, server: k81.sbs666.top, port: 48003, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: HK 香港A1 | IEPL, server: k81.sbs666.top, port: 28039, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: IN 印度, server: k81.sbs666.top, port: 15474, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: AU 澳大利亚-gemini, server: k81.sbs666.top, port: 42142, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: GB 英国, server: k81.sbs666.top, port: 36521, type: ss, cipher: chacha20-ietf-poly1305, password: a8b2749d-8832-4487-877e-8d489620314d, udp: true}
+  - {name: SG 备-新加坡01, server: sg3.miyazono-kaori.com, port: 443, type: vless, uuid: cb9a4305-b22c-4105-bc1d-3809eac55ebb, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: jpn2pLj_p5lxGwycLht80v2qNeP7jHwh1Gv-nTU8zXY, short-id: "ddcd71ec09e5893a" }, servername: www.changiairport.com, client-fingerprint: chrome, network: tcp, udp: true}
+  - {name: JP 备-日本01, server: jp3.miyazono-kaori.com, port: 443, type: vless, uuid: cb9a4305-b22c-4105-bc1d-3809eac55ebb, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: HtrHyKJvjeh9xNVlNXidqFra8n_DhlL8EGu4ERst8QI, short-id: "912d2b581f59fb" }, servername: www.bandainamcoent.co.jp, client-fingerprint: chrome, network: tcp, udp: true}
+  - {name: US 备-美国01, server: us3.miyazono-kaori.com, port: 443, type: vless, uuid: cb9a4305-b22c-4105-bc1d-3809eac55ebb, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: dvXaj6cjjCxv1btRo7vHk93VR0BCQTF_xQClCjVZ1mM, short-id: "5cfd1c" }, servername: download-porter.hoyoverse.com, client-fingerprint: chrome, network: tcp, udp: true}
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - DIRECT
+
+  - name: ♻️ 自动选择
+    type: url-test
+    proxies:
+      - SG 新加坡-有问题请直接问
+      - CN 台湾 | IEPL
+      - SG 新加坡A1 | IEPL
+      - JP 日本A1 | IEPL
+      - US 美国A1 | IEPL
+      - HK 香港A1 | IEPL
+      - IN 印度
+      - AU 澳大利亚-gemini
+      - GB 英国
+      - SG 备-新加坡01
+      - JP 备-日本01
+      - US 备-美国01
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+
+  - name: 🎯 全球直连
+    type: select
+    proxies:
+      - DIRECT
+
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - 🎯 全球直连
+      - ♻️ 自动选择
+
+rules:
+  - DOMAIN-SUFFIX,local,🎯 全球直连
+  - IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve
+  - GEOIP,CN,🎯 全球直连
+  - MATCH,🚀 节点选择
